@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAC Istorie – Rezumat Esențial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0b;
+    --card: #1a1814;
+    --card2: #201e19;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --red: #b04040;
+    --green: #4a8c6f;
+    --text: #e8e0d0;
+    --muted: #9a9080;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  header {
+    text-align: center;
+    padding: 60px 20px 40px;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(ellipse at top, #25200f 0%, var(--bg) 70%);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.03) 40px,
+      rgba(201,168,76,0.03) 41px
+    );
+  }
+
+  header .era-label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  header p {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 14px;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,14,11,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 14px 18px;
+    white-space: nowrap;
+    transition: color 0.2s, border-bottom 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .era-section {
+    margin-bottom: 60px;
+  }
+
+  .era-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 10px 0 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .era-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .topic-card {
+    background: var(--card);
+    border: 1px solid rgba(201,168,76,0.12);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .topic-card:hover { border-color: rgba(201,168,76,0.35); }
+
+  .card-header {
+    padding: 16px 22px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: var(--card2);
+    user-select: none;
+  }
+
+  .card-number {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-right: 12px;
+    min-width: 28px;
+    padding-top: 3px;
+  }
+
+  .card-title-wrap { flex: 1; }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.3;
+  }
+
+  .card-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 3px;
+  }
+
+  .card-toggle {
+    font-size: 18px;
+    color: var(--gold);
+    transition: transform 0.3s;
+    padding-left: 12px;
+    line-height: 1;
+  }
+  .topic-card.open .card-toggle { transform: rotate(45deg); }
+
+  .card-body {
+    display: none;
+    padding: 20px 22px 22px;
+    border-top: 1px solid var(--border);
+  }
+  .topic-card.open .card-body { display: block; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 18px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  ul.points {
+    list-style: none;
+    padding: 0;
+  }
+  ul.points li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  ul.points li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 16px;
+    top: 4px;
+  }
+
+  ul.points li strong {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  .date-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .tag-cauza { background: rgba(176,64,64,0.2); color: #e08080; border: 1px solid rgba(176,64,64,0.3); }
+  .tag-efect { background: rgba(74,140,111,0.2); color: #80c8a8; border: 1px solid rgba(74,140,111,0.3); }
+  .tag-data { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid var(--border); }
+
+  .def-box {
+    background: rgba(201,168,76,0.06);
+    border-left: 3px solid var(--gold);
+    padding: 12px 16px;
+    border-radius: 0 4px 4px 0;
+    margin: 10px 0;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .term-card {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 12px 14px;
+  }
+
+  .term-card .term-name {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .term-card .term-def {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 600px) {
+    .terms-grid { grid-template-columns: 1fr; }
+    nav a { padding: 12px 12px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="era-label">Material de Studiu</div>
+  <h1>BAC Istorie<br>Rezumat Esențial</h1>
+  <p>Toate subiectele principale din document · organizate clar pentru examen</p>
+</header>
+
+<nav>
+  <a href="#antichitate">Antică</a>
+  <a href="#medievala">Medievală</a>
+  <a href="#moderna">Modernă</a>
+  <a href="#termeni">Termeni</a>
+</nav>
+
+<main>
+
+<!-- ============================================================ EPOCA ANTICĂ -->
+<section class="era-section" id="antichitate">
+  <div class="era-title">Epoca Antică</div>
+
+  <!-- 1. Colonizarea greacă -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">01</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Colonizarea Greacă</div>
+        <div class="card-subtitle">sec. VIII–VI î.Hr.</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Cauze</div>
+      <ul class="points">
+        <li><strong>Suprapopularea</strong> – presiune pe resurse</li>
+        <li><strong>Solul sărac</strong> – căutare de terenuri fertile</li>
+        <li><strong>Comerțul</strong> – facilita schimburile și exploatarea resurselor</li>
+        <li><strong>Conflicte politice</strong> – exiluri colective din polisuri</li>
+        <li><strong>Expansiunea culturală</strong> – răspândirea culturii și religiei grecești</li>
+      </ul>
+
+      <div class="section-label">Colonii pe teritoriul României</div>
+      <ul class="points">
+        <li><strong>Histria</strong> <span class="date-badge">657 î.Hr.</span> – fondată de Milet, lângă Lacul Sinoe; cea mai veche colonie greacă de pe teritoriul actual al României</li>
+        <li><strong>Tomis</strong> <span class="date-badge">sec. VI î.Hr.</span> – azi Constanța; centru comercial și maritim; locul exilului poetului Ovidiu</li>
+        <li><strong>Callatis</strong> <span class="date-badge">sec. VI î.Hr.</span> – azi Mangalia; renumit pentru producția de amfore</li>
+      </ul>
+
+      <div class="section-label">Relații greci ↔ geto-daci</div>
+      <ul class="points">
+        <li>Schimburi comerciale: greci exportau <em>vin, ceramică, ulei</em>; importau <em>cereale, miere, ceară, pește</em></li>
+        <li>Influențe culturale: obiecte de artă, monede și ceramică greacă găsite în situri dacice</li>
+        <li>Relații în general pașnice, cu cooperare economică și culturală</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2. Geto-dacii și lumea greacă -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">02</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Geto-dacii și Lumea Greacă</div>
+        <div class="card-subtitle">Contacte, influențe, conflicte</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Influențe culturale și religioase</div>
+      <ul class="points">
+        <li><strong>Religia</strong> – zeul dac Zalmoxis influențat de cultul lui Orfeu sau Apollo</li>
+        <li><strong>Arta</strong> – tehnici de prelucrare a metalelor cu influențe grecești</li>
+        <li><strong>Limba</strong> – împrumuturi lingvistice în domeniul comerțului și artizanatului</li>
+      </ul>
+
+      <div class="section-label">Burebista și relațiile cu grecii</div>
+      <ul class="points">
+        <li>A încheiat alianțe cu polisuri grecești din Marea Neagră</li>
+        <li>Sub domnia sa, influența greacă a scăzut pe măsură ce dacii deveneau mai independenți</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 3. Civilizația Romană -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">03</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Civilizația Romană</div>
+        <div class="card-subtitle">753 î.Hr. – 476 d.Hr. (Apus) / 1453 (Est)</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Perioadele principale</div>
+      <ul class="points">
+        <li><span class="date-badge">753–509 î.Hr.</span> <strong>Monarhia</strong> – conduși de regi; ultimul: Tarquinius Superbus</li>
+        <li><span class="date-badge">509–27 î.Hr.</span> <strong>Republica</strong> – Senat, consuli, adunări populare; războaiele punice</li>
+        <li><span class="date-badge">27 î.Hr.–476 d.Hr.</span> <strong>Imperiul</strong> – fondat de Augustus; Pax Romana (sec. I–II); împărțit în 395 d.Hr.</li>
+      </ul>
+
+      <div class="section-label">Moștenirea Romei</div>
+      <ul class="points">
+        <li><strong>Latina</strong> – baza limbilor romanice (italiană, franceză, spaniolă, română)</li>
+        <li><strong>Dreptul roman</strong> – fundamentul sistemului juridic modern</li>
+        <li><strong>Arhitectura</strong> – Colosseum, apeducte, drumuri (multe folosite și azi)</li>
+        <li><strong>Creștinismul</strong> – devine religie oficială în sec. IV d.Hr.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. Modele politice în Grecia antică -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">04</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Modele Politice în Grecia Antică</div>
+        <div class="card-subtitle">Democrație, Oligarhie, Tiranie…</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <ul class="points">
+        <li><strong>Monarhia</strong> – putere deținută de un singur rege (ex: Sparta – monarhie duală)</li>
+        <li><strong>Aristocrația</strong> – guvernare de elita nobiliară; familii cu funcții politice și religioase</li>
+        <li><strong>Tirania</strong> – putere luată prin forță (ex: Pisistrat în Atena)</li>
+        <li><strong>Democrația</strong> – participare directă a cetățenilor (Atena, sec. V î.Hr.); Ekklesia = adunarea populară; excluși: sclavi, femei, străini</li>
+        <li><strong>Oligarhia</strong> – putere deținută de un grup restrâns (ex: Corint, Sparta)</li>
+        <li><strong>Sistemul mixt (Sparta)</strong> – 2 regi + Gerusia (consiliu 28 bătrâni) + Apella (adunare populară)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 5. Alexandru Macedon și Elenismul -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">05</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Alexandru Macedon & Elenismul</div>
+        <div class="card-subtitle">sec. IV î.Hr. · Fuziunea culturilor greacă + orientală</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Marile bătălii</div>
+      <ul class="points">
+        <li><span class="date-badge">334 î.Hr.</span> <strong>Granic</strong> – prima victorie împotriva Persiei</li>
+        <li><span class="date-badge">333 î.Hr.</span> <strong>Issus</strong> – l-a înfrânt pe Darius al III-lea (40.000 vs 100.000 soldați)</li>
+        <li><span class="date-badge">331 î.Hr.</span> <strong>Gaugamela</strong> – a distrus Imperiul Persan; Darius ucis de propriii generali</li>
+        <li><span class="date-badge">326 î.Hr.</span> <strong>Hydaspes</strong> – victorie împotriva regelui Porus din India (cu elefanți de război)</li>
+      </ul>
+
+      <div class="section-label">Elenismul – trăsături cheie</div>
+      <ul class="points">
+        <li>Fuzionarea culturilor greacă + orientală → sintetism cultural</li>
+        <li>Greaca devine <em>lingua franca</em> în teritoriile cucerite</li>
+        <li>Filosofie elenistică: <strong>stoicism, epicurism, cinism</strong></li>
+        <li>Progrese în știință: Euclid, Arhimede; Biblioteca din Alexandria</li>
+        <li>Artă mai naturalistă și expresivă față de clasicism</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. Dacia lui Burebista -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">06</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Dacia pe Timpul lui Burebista</div>
+        <div class="card-subtitle">~82–44 î.Hr.</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <ul class="points">
+        <li><strong>Unificarea triburilor dacice</strong> – primul regat dacic puternic și centralizat</li>
+        <li><strong>Reforme politice</strong> – autoritate centrală întărită, stat mai bine organizat</li>
+        <li><strong>Putere militară</strong> – rezistență față de triburi germanice și Roma</li>
+        <li><strong>Conflict cu Roma</strong> – relații tensionate pe fondul expansiunii romane în Balcani</li>
+        <li><strong>Rol religios</strong> – a sprijinit religia dacică, interzicând anumite culte străine</li>
+        <li><strong>Moartea</strong> – asasinat în 44 î.Hr.; regatul se destramă după el</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. Decebal și Războaiele Daco-Romane -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">07</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Decebal & Războaiele Daco-Romane</div>
+        <div class="card-subtitle">101–106 d.Hr. · Cucerirea Daciei de Traian</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Decebal – realizări</div>
+      <ul class="points">
+        <li>A reunit triburile dacice după fărâmițarea post-Burebista</li>
+        <li>A reorganizat armata și a construit cetăți defensive</li>
+        <li>A respins prima invazie romană în 87 d.Hr.</li>
+        <li>S-a sinucis pentru a nu fi capturat de romani (105 d.Hr.)</li>
+      </ul>
+
+      <div class="section-label">Războaiele cu Roma</div>
+      <ul class="points">
+        <li><span class="date-badge">101–102 d.Hr.</span> <strong>Primul război</strong> – împăratul Traian; Decebal înfrânt la Tapae; tratat de pace temporar</li>
+        <li><span class="date-badge">105–106 d.Hr.</span> <strong>Al doilea război</strong> – căderea Sarmizegetusei Regia; Dacia devine provincie romană</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 8. Romanizarea -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">08</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Romanizarea Geto-Dacilor</div>
+        <div class="card-subtitle">106 d.Hr. → baza identității românești</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <ul class="points">
+        <li><strong>Culturală</strong> – orașe romane (Apulum = azi Alba Iulia), teatre, băi, temple, foruri</li>
+        <li><strong>Lingvistică</strong> – latina vulgară înlocuiește dacica → evoluează în limba română</li>
+        <li><strong>Administrativă</strong> – Dacia împărțită în provincii; drumuri romane</li>
+        <li><strong>Religioasă</strong> – religia romană, apoi creștinismul se răspândesc</li>
+        <li><strong>Economică</strong> – exploatarea minelor de aur și argint; legiuni romane pentru ordine</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. Organizarea socială geto-dacă -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">09</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Organizarea Socială la Geto-Daci</div>
+        <div class="card-subtitle">Ierarhia societății dacice</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <ul class="points">
+        <li><strong>Regele</strong> – autoritate supremă, rol politic, militar și religios (Burebista, Decebal)</li>
+        <li><strong>Nobilimea (boieri)</strong> – lideri locali cu responsabilități administrative și militare</li>
+        <li><strong>Preoții</strong> – clasă distinctă, consilieri ai regelui, rol în ritualuri și divinație</li>
+        <li><strong>Războinicii</strong> – esențiali în societate; vitejia = calitate supremă</li>
+        <li><strong>Țăranii</strong> – baza economiei, agricultori pe pământuri administrate de nobili</li>
+        <li><strong>Meșteșugarii</strong> – prelucrare metale, ceramică, arme</li>
+        <li><strong>Sclavii</strong> – capturați în războaie sau cumpărați; lucrau în gospodării și mine</li>
+        <li><strong>Femeile</strong> – statut relativ ridicat față de alte culturi antice; puteau deține proprietăți</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 10. Cultura și religia geto-dacilor -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">10</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Cultura și Religia Geto-Dacilor</div>
+        <div class="card-subtitle">Zamolxis · Bendis · ritualuri</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Religia</div>
+      <ul class="points">
+        <li><strong>Zamolxis</strong> – principalul zeu; zeu al nemuririi și transcendenței; sufletele merg în viața de apoi</li>
+        <li><strong>Bendis</strong> – zeița luminii și vânătorii</li>
+        <li>Ritualuri funerare complexe – mormintele conțineau unelte, arme, obiecte sacre</li>
+        <li>Sacrificii de animale (și uneori umane) legate de cultele zeilor</li>
+      </ul>
+      <div class="section-label">Cultura materială</div>
+      <ul class="points">
+        <li>Prelucrarea metalelor – brățări de aur, obiecte de artizanat</li>
+        <li>Arhitectura – cetăți pe vârfuri de munte (Munții Orăștiei)</li>
+        <li>Comerț cu grecii, tracii, sciții și romanii</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 11. Criza societății antice + Marile migrații -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">11</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Criza Antică & Căderea Imperiului Roman de Apus</div>
+        <div class="card-subtitle">476 d.Hr. · Începutul Evului Mediu</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Forme de criză</div>
+      <ul class="points">
+        <li><strong>Politică</strong> – instabilitate, războaie civile, corupție (ex: criza sec. III în Roma)</li>
+        <li><strong>Economică</strong> – inflație, scăderea agriculturii, colaps comercial</li>
+        <li><strong>Socială</strong> – inegalitate, revolte ale sclavilor (Spartacus), migrare spre orașe</li>
+        <li><strong>Militară</strong> – invazii vizigote, hunii lui Attila</li>
+      </ul>
+
+      <div class="section-label">Căderea Imperiului Roman de Apus</div>
+      <ul class="points">
+        <li><span class="date-badge">410 d.Hr.</span> Alaric I (vizigot) jefuiește Roma</li>
+        <li><span class="date-badge">455 d.Hr.</span> Vandalii atacă Roma</li>
+        <li><span class="date-badge">476 d.Hr.</span> Romulus Augustulus detronat de <strong>Odoacru</strong> → sfârșitul Imperiului de Apus → <em>începe Evul Mediu</em></li>
+        <li>Imperiul Bizantin continuă până în 1453</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ EPOCA MEDIEVALĂ -->
+<section class="era-section" id="medievala">
+  <div class="era-title">Epoca Medievală</div>
+
+  <!-- Etnogeneza -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">12</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Etnogeneza Românească</div>
+        <div class="card-subtitle">sec. II–VIII d.Hr. · Formarea poporului român</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <ul class="points">
+        <li><strong>Baza dacică</strong> – dacii, parțial romanizați după cucerirea din 106 d.Hr.</li>
+        <li><strong>Influența romană</strong> – latina vulgară = limba principală; instituții, armată, religie</li>
+        <li><strong>Retragerea romană</strong> <span class="date-badge">271 d.Hr.</span> – urmată de valuri migratoare (goți, huni, avari, slavi)</li>
+        <li><strong>Slavii</strong> – influență semnificativă asupra limbii române (lexic, fonetică)</li>
+        <li><strong>Creștinismul timpuriu</strong> – consolidează identitatea culturală; termenii religioși latini atestă adoptarea timpurie</li>
+        <li>Rezultat: <em>popor daco-roman + influențe migratoare → poporul român; limbă latină + influențe slave → limba română</em></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Feudalism -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">13</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Fărâmițarea Feudală & Centralizarea Statelor</div>
+        <div class="card-subtitle">Europa medievală</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Fărâmițarea feudală – cauze</div>
+      <ul class="points">
+        <li>Slăbirea puterii centrale după căderea Romei (476 d.Hr.)</li>
+        <li>Invazii barbare (vikingi, maghiari, sarazini)</li>
+        <li>Feudalismul – vasalitate între seniori și vasali; seniori aveau propria armată, justiție, monedă</li>
+      </ul>
+      <div class="section-label">Centralizarea – cauze și exemple</div>
+      <ul class="points">
+        <li><strong>Franța</strong> – dinastia Capet/Valois; Ludovic XIV = monarhie absolută</li>
+        <li><strong>Anglia</strong> – Războiul celor Două Roze → dinastia Tudorilor</li>
+        <li><strong>Spania</strong> – unificată prin Ferdinand de Aragon + Isabella de Castilia (1479)</li>
+        <li><strong>Rusia</strong> – Ivan al III-lea și Ivan cel Groaznic</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Formarea statelor medievale -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">14</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Formarea Statelor Medievale Românești</div>
+        <div class="card-subtitle">Țara Românească · Moldova · Transilvania</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Țara Românească</div>
+      <ul class="points">
+        <li>Întemeiată de <strong>Basarab I</strong> (1310–1352), fiul lui Tihomir</li>
+        <li><strong>Bătălia de la Posada</strong> <span class="date-badge">1330</span> – înfrânge pe regele Carol Robert de Anjou → independența statului</li>
+        <li>Mitropolia Țării Românești creată în <span class="date-badge">1359</span></li>
+      </ul>
+
+      <div class="section-label">Moldova</div>
+      <ul class="points">
+        <li><strong>Dragoș</strong> (~1352) – descălecat sub suzeranitate ungară, marcă de apărare contra tătarilor</li>
+        <li><strong>Bogdan I</strong> (~1359) – adevăratul întemeietor; rupe vasalitatea față de Ungaria → Moldova independentă</li>
+        <li><strong>Alexandru cel Bun</strong> (1400–1432) – organizare administrativă și bisercească; Mitropolia Moldovei (1401)</li>
+      </ul>
+
+      <div class="section-label">Transilvania</div>
+      <ul class="points">
+        <li>Voievodate românești: Gelu, Glad, Menumorut (consemnate în Gesta Hungarorum)</li>
+        <li>Integrată în Regatul Ungariei (sec. XI–XIII)</li>
+        <li><em>Unio Trium Nationum</em> <span class="date-badge">1438</span> – nobilimea maghiară, sași și secui; românii excluși din viața politică</li>
+        <li>Principat autonom sub suzeranitate otomană din <span class="date-badge">1541</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Mircea cel Bătrân și Alexandru cel Bun -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">15</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Mircea cel Bătrân & Alexandru cel Bun</div>
+        <div class="card-subtitle">1386–1432 · Consolidarea celor două state</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Mircea cel Bătrân (1386–1418)</div>
+      <ul class="points">
+        <li>A extins granițele – controlează Dobrogea (1388), gurile Dunării</li>
+        <li><strong>Bătălia de la Rovine</strong> <span class="date-badge">1394/1395</span> – victoria împotriva sultanului Baiazid I</li>
+        <li>A participat la Cruciada de la Nicopole (1396) – eșec</li>
+        <li>A menținut autonomia sub suzeranitate otomană, plătind tribut</li>
+      </ul>
+      <div class="section-label">Alexandru cel Bun (1400–1432)</div>
+      <ul class="points">
+        <li>32 de ani de domnie – stabilitate politică și economică</li>
+        <li>Alianță cu Polonia; a sprijinit bătălia de la <strong>Grunwald</strong> <span class="date-badge">1410</span></li>
+        <li>A întărit cetățile Hotin, Cetatea Albă, Chilia</li>
+        <li>A obținut recunoașterea Mitropoliei Moldovei de Patriarhia din Constantinopol (1401)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Iancu de Hunedoara și Vlad Țepeș -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">16</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Iancu de Hunedoara & Vlad Țepeș</div>
+        <div class="card-subtitle">Lupta antiotomană · sec. XV</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Iancu de Hunedoara</div>
+      <ul class="points">
+        <li>Voievod al Transilvaniei și regent al Ungariei</li>
+        <li>Bătălia de la Sântimbru (1442) – respinge atac otoman</li>
+        <li>Campania din Balcani (1443–1444); eșec la Varna (1444)</li>
+        <li><strong>Bătălia de la Belgrad</strong> <span class="date-badge">1456</span> – cea mai mare victorie împotriva otomanilor; oprește avansul lui Mehmed al II-lea</li>
+        <li>Moare de ciumă în 1456, după victorie</li>
+      </ul>
+      <div class="section-label">Vlad Țepeș (1456–1462, 1476)</div>
+      <ul class="points">
+        <li>A refuzat plata tributului; a atacat garnizoanele otomane</li>
+        <li><strong>Bătălia de noapte de la Târgoviște</strong> <span class="date-badge">1462</span> – atac surpriză; Mehmed al II-lea forțat să se retragă</li>
+        <li>Detronat de boieri aliați cu otomanii; întemniță 12 ani în Ungaria</li>
+        <li>Ucis în 1476 în luptă cu otomanii</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Ștefan cel Mare -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">17</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Epoca lui Ștefan cel Mare</div>
+        <div class="card-subtitle">1457–1504 · 47 de ani de domnie</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Marile bătălii</div>
+      <ul class="points">
+        <li><strong>Bătălia de la Baia</strong> <span class="date-badge">1467</span> – înfrânge armata regelui Matia Corvin al Ungariei</li>
+        <li><strong>Bătălia de la Vaslui</strong> <span class="date-badge">1475</span> – <em>cea mai mare victorie</em>; 40.000 daci vs 100.000 otomani; Papa Sixt IV îl numește „<em>Athleta Christi</em>"</li>
+        <li><strong>Bătălia de la Războieni</strong> <span class="date-badge">1476</span> – înfrânt de Mehmed al II-lea; dar Moldova nu a fost ocupată</li>
+        <li><strong>Codrii Cosminului</strong> <span class="date-badge">1497</span> – respinge invazia polonă a lui Ioan Albert</li>
+      </ul>
+      <div class="section-label">Moștenire culturală</div>
+      <ul class="points">
+        <li>A construit peste <strong>40 de mănăstiri și biserici</strong> (Putna, Voroneț, Sucevița, Moldovița)</li>
+        <li>A creat stilul arhitectural moldovenesc</li>
+        <li>Canonizat de Biserica Ortodoxă în <span class="date-badge">1992</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Mihai Viteazul -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">18</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Mihai Viteazul & Unirea din 1600</div>
+        <div class="card-subtitle">1593–1601 · Prima unire a Țărilor Române</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Campaniile antiotomane</div>
+      <ul class="points">
+        <li><span class="date-badge">1594</span> Revoltă – ucide creditorii și garnizoanele otomane</li>
+        <li><strong>Bătălia de la Călugăreni</strong> <span class="date-badge">23 aug. 1595</span> – victorie temporară; se retrage și se aliază cu Sigismund Báthory; eliberează Bucureștiul și Târgoviștea</li>
+      </ul>
+      <div class="section-label">Unirea</div>
+      <ul class="points">
+        <li><span class="date-badge">1599</span> Bătălia de la Șelimbăr → cucerește <strong>Transilvania</strong>; intră în Alba Iulia (1 nov.)</li>
+        <li><span class="date-badge">1600</span> Cucerește <strong>Moldova</strong>; recunoscut domn la Suceava</li>
+        <li>Pentru prima oară în istorie, cele 3 țări românești sub un singur conducător</li>
+      </ul>
+      <div class="section-label">Prăbușirea și semnificația</div>
+      <ul class="points">
+        <li>Prăbușit din cauza opoziției Poloniei, nobilimii maghiare și Habsburgilor</li>
+        <li>Asasinat la Câmpia Turzii, <span class="date-badge">9 aug. 1601</span></li>
+        <li>Simbol al unității naționale; a inspirat unirile din 1859 și 1918</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Cruciadelele -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">19</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Cruciadele Medievale</div>
+        <div class="card-subtitle">sec. XI–XIII · Recucerirea Ierusalimului</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Cruciadele principale</div>
+      <ul class="points">
+        <li><strong>I</strong> <span class="date-badge">1096–1099</span> – cuceresc Ierusalimul; creat Regatul Latin</li>
+        <li><strong>II</strong> <span class="date-badge">1147–1149</span> – eșec; Edessa recucerită de musulmani</li>
+        <li><strong>III</strong> <span class="date-badge">1189–1192</span> – „Cruciada Regilor" (Richard Inimă de Leu); nu se recuperează Ierusalimul</li>
+        <li><strong>IV</strong> <span class="date-badge">1202–1204</span> – jefuiesc Constantinopolul; creat Imperiul Latin</li>
+        <li><span class="date-badge">1291</span> Acre (ultimul bastion cruciat) cade</li>
+      </ul>
+      <div class="section-label">Consecințe</div>
+      <ul class="points">
+        <li>Comerț intensificat între Europa și Orient (Veneția, Genova prosperă)</li>
+        <li>Transferuri culturale: medicină, matematică, filosofie arabă → Europa</li>
+        <li>Deteriorarea relațiilor catolice–ortodoxe</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Suzeranitatea otomană -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">20</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Regimul de Suzeranitate Otomană</div>
+        <div class="card-subtitle">sec. XV–XIX · Forme de manifestare</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Forme de manifestare</div>
+      <ul class="points">
+        <li><strong>Tributul</strong> – obligație financiară principală; creștea progresiv</li>
+        <li><strong>Peșcheșul</strong> – cadouri anuale sultanului și oficialilor otomani</li>
+        <li><strong>Monopoluri comerciale</strong> – otomanii controlau exporturile de cereale, vite</li>
+        <li><strong>Numirea domnilor</strong> – aprobați sau impuși de sultan</li>
+        <li>Cetăți strategice ocupate de otomani (Tighina, Cetatea Albă)</li>
+      </ul>
+      <div class="section-label">Perioada fanariotă</div>
+      <ul class="points">
+        <li><span class="date-badge">1711 Moldova / 1716 Țara Românească</span> – domnitori greci fanarioți numiți direct de sultan</li>
+        <li>Fiscalitate maximă; autonomia politică minimă</li>
+        <li>Sfârșitul în <span class="date-badge">1821</span> (Revoluția lui Tudor Vladimirescu)</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ EPOCA MODERNĂ -->
+<section class="era-section" id="moderna">
+  <div class="era-title">Epoca Modernă</div>
+
+  <!-- Renașterea -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">21</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Renașterea & Umanismul</div>
+        <div class="card-subtitle">sec. XIV–XVI · Italia → Europa</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Trăsături cheie</div>
+      <ul class="points">
+        <li>Redescoperirea culturii clasice greco-romane</li>
+        <li>Omul în centrul universului (vs. Dumnezeu în Evul Mediu = <em>teocentrism</em>)</li>
+        <li>Revoluție artistică – perspectivă, proporții, realism</li>
+        <li>Progres științific și tehnologic</li>
+      </ul>
+      <div class="section-label">Mari personalități</div>
+      <ul class="points">
+        <li><strong>Leonardo da Vinci</strong> – Mona Lisa, Cina cea de Taină</li>
+        <li><strong>Michelangelo</strong> – Capela Sixtină, statuia lui David</li>
+        <li><strong>Copernic</strong> – teoria heliocentrică (1543)</li>
+        <li><strong>Gutenberg</strong> – inventează tiparul (1440)</li>
+        <li><strong>Erasmus</strong> – „Elogiul nebuniei"; critică corupția Bisericii</li>
+        <li><strong>Machiavelli</strong> – „Principele"</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Umanism în spațiul românesc -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">22</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Cărturarii Moldoveni & Umanismul Românesc</div>
+        <div class="card-subtitle">Ureche · Costin · Neculce · Cantemir</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <ul class="points">
+        <li><strong>Grigore Ureche</strong> – „Letopisețul Țării Moldovei"; prima cronică în română; „<em>De la Râm ne tragem</em>"</li>
+        <li><strong>Miron Costin</strong> – „De neamul moldovenilor"; demonstrează latinitatea; poezie filosofică „Viața lumii"</li>
+        <li><strong>Ion Neculce</strong> – „O samă de cuvinte"; legende și povestiri despre domnitori; stil anecdotic viu</li>
+        <li><strong>N. Milescu Spătarul</strong> – „Descrierea Chinei"; primul român care călătorește în China</li>
+        <li><strong>Dimitrie Cantemir</strong> – „Descriptio Moldaviae", „Istoria Imperiului Otoman"; membru al Academiei din Berlin; primul recunoscut european</li>
+        <li><strong>Coresi</strong> (sec. XVI) – tipărește primele cărți în română; <em>Biblia de la București</em> (1688) = prima traducere completă</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Reforma și Contrareforma -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">23</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Reforma & Contrareforma</div>
+        <div class="card-subtitle">1517 → contestarea Bisericii Catolice</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Reforma Protestantă</div>
+      <ul class="points">
+        <li><strong>Martin Luther</strong> <span class="date-badge">1517</span> – „Cele 95 de teze"; mântuirea prin credință, nu prin plăți; creează Biserica Luterană</li>
+        <li><strong>Jean Calvin</strong> – doctrina predestinației; Biserica Calvinistă</li>
+        <li><strong>Henric VIII</strong> – rupe cu Papa; creează Biserica Anglicană</li>
+      </ul>
+      <div class="section-label">Contrareforma</div>
+      <ul class="points">
+        <li>Conciliul de la Trento (1545–1563) – reafirmă dogmele catolice</li>
+        <li>Ordinul Iezuiților (1534) – misionar și educativ</li>
+        <li>Indexul cărților interzise + Inchiziția</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Marile descoperiri geografice -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">24</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Marile Descoperiri Geografice</div>
+        <div class="card-subtitle">sec. XV–XVI · Globalizarea antichă</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Principalele descoperiri</div>
+      <ul class="points">
+        <li><strong>Bartolomeo Diaz</strong> <span class="date-badge">1488</span> – Capul Bunei Speranțe</li>
+        <li><strong>Cristofor Columb</strong> <span class="date-badge">1492</span> – descoperă America (crezând că e Asia)</li>
+        <li><strong>Vasco da Gama</strong> <span class="date-badge">1498</span> – ruta maritimă spre India</li>
+        <li><strong>Amerigo Vespucci</strong> <span class="date-badge">1499–1502</span> – demonstrează că e continent nou</li>
+        <li><strong>Magellan + Elcano</strong> <span class="date-badge">1519–1522</span> – prima circumnavigație a globului</li>
+        <li><strong>Hernán Cortés</strong> <span class="date-badge">1521</span> – cucerește Imperiul Aztec (Mexic)</li>
+        <li><strong>Francisco Pizarro</strong> <span class="date-badge">1533</span> – cucerește Imperiul Inca (Peru)</li>
+      </ul>
+      <div class="section-label">Consecințe</div>
+      <ul class="points">
+        <li>Noi rute comerciale prin Atlantic; circulația aurului din America</li>
+        <li>Spania și Portugalia devin imperii coloniale dominante</li>
+        <li>Declinul orașelor italiene (Veneția, Genova)</li>
+        <li>Comerț cu sclavi Africa → America</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Monarhiile absolutiste -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">25</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Monarhiile Absolutiste</div>
+        <div class="card-subtitle">sec. XVI–XVIII · „Statul sunt eu"</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Caracteristici</div>
+      <ul class="points">
+        <li>Putere absolută a regelui – legiuitor, judecător, comandant suprem</li>
+        <li><strong>Drept divin</strong> – puterea regelui vine de la Dumnezeu</li>
+        <li>Administrație centralizată; armată permanentă</li>
+        <li><strong>Mercantilism</strong> – intervenție directă în economie; taxe și monopoluri</li>
+      </ul>
+      <div class="section-label">Exemple</div>
+      <ul class="points">
+        <li><strong>Ludovic XIV</strong> – Franța; „Regele Soare"; Palatul de la Versailles</li>
+        <li><strong>Petru cel Mare</strong> – Rusia; modernizare occidentală; fondează Sankt Petersburg</li>
+        <li><strong>Frederic cel Mare</strong> – Prusia; „despotism luminat"</li>
+        <li><strong>Filip al II-lea</strong> – Spania; Contrareforma și Inchiziția</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Războiul de 30 de ani -->
+  <div class="topic-card" onclick="toggle(this)">
+    <div class="card-header">
+      <span class="card-number">26</span>
+      <div class="card-title-wrap">
+        <div class="card-title">Războiul de 30 de Ani</div>
+        <div class="card-subtitle">1618–1648 · Pacea de la Westfalia</div>
+      </div>
+      <span class="card-toggle">+</span>
+    </div>
+    <div class="card-body">
+      <div class="section-label">Fazele principale</div>
+      <ul class="points">
+        <li><strong>Boemiana</strong> <span class="date-badge">1618–1625</span> – Defenestrația de la Praga; revoltă protestantă; Bătălia de la Muntele Alb (1620) câștigată de Habsburgi</li>
+        <li><strong>Daneză</strong> <span class="date-badge">1625–1629</span> – eșec al danezilor; Edictul de Restituire</li>
+        <li><strong>Suedeză</strong> <span class="date-badge">1630–1635</span> – Gustav Adolf câștigă bătălii; moare la Lützen (1632)</li>
+        <li><strong>Franceză</strong> <span class="date-badge">1635–1648</span> – Franța (catolicii!) contra Habsburgilor; Cardinal Richelieu</li>
+      </ul>
+      <div class="section-label">Pacea de la Westfalia (1648)</div>
+      <ul class="points">
+        <li>Franța = cea mai puternică putere europeană</li>
+        <li>Olanda și Elveția – state independente recunoscute</li>
+        <li>Toleranța religioasă acceptată în Imperiu</li>
+        <li>Spania pierde statutul de mare putere</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ TERMENI -->
+<section class="era-section" id="termeni">
+  <div class="era-title">Termeni Esențiali – Definiții BAC</div>
+
+  <div class="terms-grid">
+    <div class="term-card">
+      <div class="term-name">Anarhie militară</div>
+      <div class="term-def">Perioadă de instabilitate cauzată de luptele între comandanți militari pentru putere, în absența autorității centrale (ex: criza sec. III în Roma).</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Civilizație</div>
+      <div class="term-def">Stadiu avansat de dezvoltare a societății: organizare politică, cultură avansată (scriere, artă, religie), orașe și infrastructură.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Colonizare</div>
+      <div class="term-def">Proces prin care un stat se stabilește într-un teritoriu nou, organizându-l administrativ, economic și social.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Elenism</div>
+      <div class="term-def">Perioadă post-Alexandru cel Mare (323 î.Hr.) de răspândire a culturii grecești; sincretism cultural grec + oriental.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Etnogeneză</div>
+      <div class="term-def">Procesul istoric de formare a unui popor prin amestecul mai multor grupuri etnice. La români: daco-geți + romani + migratori.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Geto-daci</div>
+      <div class="term-def">Popor tracic pe teritoriul actual al României. Conduși de Burebista și Decebal; credeau în Zalmoxis; înfrânți de romani (106 d.Hr.).</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Imperiu</div>
+      <div class="term-def">Formă politică în care un stat extinde controlul asupra mai multor teritorii și popoare, cu un conducător suprem (împărat).</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Monoteism</div>
+      <div class="term-def">Credința într-un singur zeu. Exemple: Iudaism (Yahve), Creștinism (Dumnezeu), Islam (Allah).</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Polis</div>
+      <div class="term-def">Oraș-stat în Grecia Antică, cu organizare politică proprie. Exemple: Atena, Sparta, Corint.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Politeism</div>
+      <div class="term-def">Credința în mai mulți zei. Caracteristic religiilor grecești, romane, egiptene și mesopotamiene.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Principat roman</div>
+      <div class="term-def">Formă de guvernare instaurată de Augustus (27 î.Hr.) – păstrează formal instituțiile republicane, dar puterea reală e la împărat.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Provincie romană</div>
+      <div class="term-def">Teritoriu cucerit și administrat de Roma, condus de un guvernator roman. Ex: Dacia, Gallia, Britannia.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Republică</div>
+      <div class="term-def">Sistem de guvernare în care conducătorii sunt aleși. Exemplu: Republica Romană (509–27 î.Hr.).</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Romanizare</div>
+      <div class="term-def">Proces prin care populațiile cucerite adoptă cultura, limba și obiceiurile romane (ex: geto-dacii după 106 d.Hr.).</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Senat roman</div>
+      <div class="term-def">Instituție politică romană (~300 senatori aristocrați) cu rol în guvernare, legislație și relații externe.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Triumvirat</div>
+      <div class="term-def">Formă de guvernare condusă de 3 lideri. Exemplu: primul triumvirat = Cezar + Pompei + Crassus.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Feudalism</div>
+      <div class="term-def">Sistem social, economic și politic medieval bazat pe vasalitate: seniorii ofereau pământ (fief), vasalii ofereau loialitate și trupe militare.</div>
+    </div>
+    <div class="term-card">
+      <div class="term-name">Obștea sătească</div>
+      <div class="term-def">Formă de organizare comunitară românească cu proprietate colectivă, autoguvernare și cooperare economică; factor de continuitate și unitate.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Material de studiu BAC · Istorie · Toate drepturile rezervate
+</footer>
+
+<script>
+  function toggle(card) {
+    card.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
